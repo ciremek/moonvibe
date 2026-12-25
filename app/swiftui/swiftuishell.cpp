@@ -77,6 +77,11 @@ SwiftUIShell::SwiftUIShell(ComputerManager* computerManager, QObject* parent)
         if (!error.isNull()) {
             setStatus(error.toString(), false, true);
         }
+        else if (m_Session == nullptr) {
+            // The app has quit: clear the shell's "closing" status, before pushComputers()
+            // starts the app that may be waiting for it
+            setStatus(QString(), false);
+        }
         pushComputers();
     });
 
