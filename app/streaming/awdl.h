@@ -12,6 +12,10 @@ class QObject;
 // periodic Wi-Fi latency spikes AWDL causes during streaming. macOS brings
 // awdl0 back up on its own, so a watchdog thread takes it down again.
 //
+// AWDL is left alone while something needs it: a wireless display (the Vision
+// Pro's Mac Virtual Display, Sidecar, AirPlay), or a feature that makes macOS
+// bring it back again and again.
+//
 // Toggling awdl0 requires root, which is granted through a scoped sudoers
 // rule (see installSudoersRule()). Without that rule, this class does nothing.
 class AwdlBlocker
@@ -31,6 +35,7 @@ public:
     static void installSudoersRuleAsync(QObject* context, std::function<void(bool)> done);
 
 private:
+    static bool isWirelessDisplayConnected();
     static bool isInterfaceUp();
     static bool setInterfaceUp(bool up);
     void watchdogLoop();

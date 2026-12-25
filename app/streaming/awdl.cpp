@@ -5,6 +5,8 @@
 #include "SDL_compat.h"
 
 #ifdef Q_OS_DARWIN
+#include <CoreGraphics/CoreGraphics.h>
+#include <deque>
 #include <fcntl.h>
 #include <ifaddrs.h>
 #include <pwd.h>
@@ -25,6 +27,16 @@ extern char** environ;
 #define SUDO_PATH "/usr/bin/sudo"
 // Shared with the standalone AWDL Toggle app, so either one can install it
 #define SUDOERS_PATH "/etc/sudoers.d/awdl"
+
+// Vendor ('aapl') of the virtual displays macOS creates for the Vision Pro's Mac
+// Virtual Display, Sidecar and AirPlay, which all stream over AWDL. Real displays,
+// the built-in one included, report Apple's EDID vendor (0x610) instead.
+#define WIRELESS_DISPLAY_VENDOR 0x6161706c
+
+// macOS bringing AWDL back this many times within the window means a feature in
+// use needs it: AirDrop's background browsing does so a few times an hour at most
+#define AWDL_RETURNS_BEFORE_GIVING_UP 3
+#define AWDL_RETURNS_WINDOW std::chrono::seconds(30)
 
 static int runCommand(const char* const argv[])
 {
@@ -57,6 +69,13 @@ AwdlBlocker::AwdlBlocker(bool enabled)
 {
 #ifdef Q_OS_DARWIN
     if (!enabled) {
+        return;
+    }
+
+    // Taking AWDL down would cut the display off
+    if (isWirelessDisplayConnected()) {
+        SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION,
+                    "AWDL left on: a wireless display (Vision Pro, Sidecar, AirPlay) uses it");
         return;
     }
 
@@ -103,12 +122,56 @@ AwdlBlocker::~AwdlBlocker()
 
 void AwdlBlocker::watchdogLoop()
 {
+#ifdef Q_OS_DARWIN
+    std::deque<std::chrono::steady_clock::time_point> returns;
     std::unique_lock<std::mutex> lock(m_Mutex);
     while (!m_Cond.wait_for(lock, std::chrono::seconds(1), [this] { return m_Stopping; })) {
-        if (isInterfaceUp() && setInterfaceUp(false)) {
+        if (!isInterfaceUp()) {
+            continue;
+        }
+
+        // Something needs AWDL now: stop fighting macOS for the rest of the stream.
+        // A Vision Pro connecting shows up as returns before its display exists.
+        auto now = std::chrono::steady_clock::now();
+        while (!returns.empty() && now - returns.front() > AWDL_RETURNS_WINDOW) {
+            returns.pop_front();
+        }
+        if (isWirelessDisplayConnected()) {
+            SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION,
+                        "AWDL left on from now: a wireless display (Vision Pro, Sidecar, AirPlay) uses it");
+            return;
+        }
+        if (returns.size() >= AWDL_RETURNS_BEFORE_GIVING_UP) {
+            SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION,
+                        "AWDL left on from now: macOS keeps bringing it back for a feature in use");
+            return;
+        }
+
+        if (setInterfaceUp(false)) {
             m_KillCount++;
+            returns.push_back(now);
         }
     }
+#endif
+}
+
+bool AwdlBlocker::isWirelessDisplayConnected()
+{
+#ifdef Q_OS_DARWIN
+    CGDirectDisplayID displays[16];
+    uint32_t count = 0;
+    if (CGGetOnlineDisplayList(16, displays, &count) != kCGErrorSuccess) {
+        return false;
+    }
+    for (uint32_t i = 0; i < count; i++) {
+        if (CGDisplayVendorNumber(displays[i]) == WIRELESS_DISPLAY_VENDOR) {
+            return true;
+        }
+    }
+    return false;
+#else
+    return false;
+#endif
 }
 
 bool AwdlBlocker::isInterfaceUp()

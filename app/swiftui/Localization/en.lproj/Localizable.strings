@@ -399,4 +399,4 @@
 "Échec au démarrage de %1 (erreur %2).\n\nVérifie ton pare-feu et la redirection des ports : %3" = "%1 failed to start (error %2).\n\nCheck your firewall and port forwarding: %3";
 "Équilibré" = "Balanced";
 "Étiquette" = "Label";
-"Évite les pics de latence Wi-Fi d'AirDrop pendant le stream." = "Avoids AirDrop's Wi-Fi latency spikes while streaming.";
+"Évite les pics de latence Wi-Fi d'AirDrop pendant le stream. Reste allumé pour le Vision Pro, Sidecar et AirPlay." = "Avoids AirDrop's Wi-Fi latency spikes while streaming. Stays on for Vision Pro, Sidecar and AirPlay.";

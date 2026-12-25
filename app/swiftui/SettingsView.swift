@@ -505,7 +505,7 @@ struct MVNetworkSettings: View {
             }
             Section("Réseau") {
                 MVSettingToggle(title: "Couper l'AWDL",
-                                help: "Évite les pics de latence Wi-Fi d'AirDrop pendant le stream.",
+                                help: "Évite les pics de latence Wi-Fi d'AirDrop pendant le stream. Reste allumé pour le Vision Pro, Sidecar et AirPlay.",
                                 isOn: model.binding(\.disableAwdl))
                 MVSettingToggle(title: "Détecter les blocages réseau",
                                 help: "Prévient quand ton réseau bloque les ports du stream.",

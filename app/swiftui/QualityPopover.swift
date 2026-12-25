@@ -162,7 +162,7 @@ struct MVQualityDetails: View {
                     model.setPrefs { $0.muteHost = value }
                 }
                 MVOptionToggle(title: "Couper l'AWDL", isOn: model.prefs.disableAwdl,
-                               help: "Évite les pics de latence Wi-Fi d'AirDrop pendant le stream.") { value in
+                               help: "Évite les pics de latence Wi-Fi d'AirDrop pendant le stream. Reste allumé pour le Vision Pro, Sidecar et AirPlay.") { value in
                     model.setPrefs { $0.disableAwdl = value }
                 }
             }
