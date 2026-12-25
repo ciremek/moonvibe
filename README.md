@@ -110,4 +110,4 @@ See the [changelog](CHANGELOG.md) for what changed in each version.
 
 Moonvibe is a fork of [Moonlight PC](https://github.com/moonlight-stream/moonlight-qt), the open source client for NVIDIA GameStream and Sunshine. The whole streaming engine comes from the Moonlight team: thank you.
 
-Like Moonlight, Moonvibe is released under the [GPLv3 license](LICENSE). It is neither affiliated with nor endorsed by the Moonlight project: for a problem with Moonvibe, open an issue here, not on their side.
+Like Moonlight, Moonvibe is released under the [GPLv3 license](LICENSE). It is neither affiliated with nor endorsed by the Moonlight project: please don't report Moonvibe's problems on their side.
