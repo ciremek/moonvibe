@@ -61,6 +61,8 @@ struct MVStreamRecord: Codable, Equatable {
         verdict = summary.verdict.rawValue
         moonvibeVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
     }
+
+    var start: Date { end.addingTimeInterval(-durationSecs) }
 }
 
 enum MVStreamHistory {

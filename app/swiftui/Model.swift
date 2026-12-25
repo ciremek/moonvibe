@@ -499,6 +499,9 @@ final class MVModel: ObservableObject {
     @Published private(set) var link = MVLink(wired: false, wifi: nil)
     /// The report on the last stream, until it's closed or another stream starts.
     @Published var lastReport: MVStreamSummary?
+    /// The recap of the year, in season.
+    @Published private(set) var recap: MVYearRecap?
+    @Published var showRecap = false
     private var linkMonitor: MVLinkMonitor?
     /// The link when the current stream started, which its report shows.
     private var linkAtLaunch: MVLink?
@@ -559,6 +562,7 @@ final class MVModel: ObservableObject {
             appOrder = order
         }
         hiddenComputerIds = Set(UserDefaults.standard.stringArray(forKey: Self.hiddenComputersKey) ?? [])
+        recap = MVYearRecap(records: MVStreamHistory.load())
         linkMonitor = MVLinkMonitor { [weak self] link in
             if self?.link != link {
                 self?.link = link
@@ -1149,6 +1153,7 @@ final class MVModel: ObservableObject {
         lastReport = summary
         let record = MVStreamRecord(summary: summary, computerName: computer?.name ?? "", routeKind: address?.kind)
         MVStreamHistory.append(record)
+        recap = MVYearRecap(records: history + [record])
     }
 
     /// Asks every instance of an app to quit. A standard quit event also reaches an

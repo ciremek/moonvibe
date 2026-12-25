@@ -7,6 +7,7 @@ Moonvibe versions, newest first. Each one builds on [Moonlight PC](https://githu
 ### New
 - **Hide someone else's PC**: a PC you haven't paired can leave the list, from its banner or a right-click. Settings, Computers & Network, brings it back.
 - **Pause Backblaze while streaming**, in Settings, Advanced, when Backblaze is installed: its uploads leave your connection to the stream, and the backup starts again when the session ends. Off by default.
+- **Moonvibe Wrapped**: your year of streams on one page. Hours streamed, favorite games, days and times, longest session, smoothest stream. It shows up in the sidebar in December and January, once you've streamed for an hour in the year, and is worked out on your Mac. History starts with 0.7.0, so 2026 covers November 12 onwards at the earliest.
 
 ### Improved
 - **AWDL stays on when you need it**: a Vision Pro showing your Mac's display, Sidecar and AirPlay no longer get cut off by a stream.

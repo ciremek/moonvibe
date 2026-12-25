@@ -55,6 +55,7 @@ func mvOf(_ name: String) -> String {
 struct MVRootView: View {
     @ObservedObject var model: MVModel
     @FocusState private var searchFocused: Bool
+    @AppStorage(MVTileStyle.key) private var tileStyle = MVTileStyle.covers
 
     var body: some View {
         NavigationSplitView {
@@ -105,6 +106,11 @@ struct MVRootView: View {
         )) {
             if let computer = model.computers.first(where: { $0.id == model.addAppComputerId }) {
                 MVAddAppSheet(model: model, computer: computer)
+            }
+        }
+        .sheet(isPresented: $model.showRecap) {
+            if let recap = model.recap {
+                MVRecapSheet(recap: recap, posters: model.posters(for: recap, style: tileStyle))
             }
         }
         .alert("Lancement impossible", isPresented: Binding(
@@ -187,6 +193,15 @@ struct MVSidebar: View {
                 if let version = model.availableUpdate {
                     MVUpdateBadge(version: version) { model.updater?.checkForUpdates() }
                         .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                }
+                if let recap = model.recap {
+                    Button {
+                        model.showRecap = true
+                    } label: {
+                        Label("Ton année \(String(recap.year))", systemImage: "sparkles")
+                            .foregroundStyle(mvAccentForeground)
+                    }
+                    .buttonStyle(.plain)
                 }
                 HStack {
                     Button {

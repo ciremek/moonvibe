@@ -3,6 +3,7 @@
 
 "%1 se ferme sur le PC…" = "%1 is quitting on the PC…";
 "%@  ·  esc pour annuler" = "%@  ·  esc to cancel";
+"%@ : %@" = "%@: %@";
 "%@ est hors ligne" = "%@ is offline";
 "%@ est prêt" = "%@ is ready";
 "%@ est sur %@" = "%@ is on %@";
@@ -16,7 +17,9 @@
 "%lld" = "%lld";
 "%lld images par seconde" = "%lld frames per second";
 "%lld Mb/s" = "%lld Mb/s";
+"%lld images/s" = "%lld fps";
 "%lld mégabits par seconde" = "%lld megabits per second";
+"%lld sur %lld" = "%lld of %lld";
 "%lld×%lld · %lld i/s · %lld Mb/s" = "%lld×%lld · %lld fps · %lld Mb/s";
 "**%@** tourne sur %@" = "**%@** is running on %@";
 "**Commande** (*Command*) :" = "**Command**:";
@@ -67,7 +70,19 @@
 "Aucun ordinateur" = "No Computers";
 "Aucune pour l'instant" = "None yet";
 "Audio" = "Audio";
+"Calculé sur ce Mac, à partir de ton historique de streams." = "Worked out on this Mac, from your stream history.";
 "Ce stream est passé en H.264, alors que ce PC envoie d'habitude du %@. Relance-le : si ça revient, redémarre Sunshine ou Apollo sur le PC." = "This stream used H.264, while this PC usually sends %@. Start it again: if that keeps happening, restart Sunshine or Apollo on the PC.";
+"Du %@ au %@" = "From %@ to %@";
+"Jours d'affilée" = "Days in a row";
+"Jours de stream" = "Days streamed";
+"Le plus streamé" = "Most streamed";
+"Session la plus longue" = "Longest session";
+"Stream le plus fluide" = "Smoothest stream";
+"Streams" = "Streams";
+"Streams impeccables" = "Flawless streams";
+"Surtout le %@, vers %@" = "Mostly on %@, around %@";
+"Ton année %@" = "Your %@";
+"Ton année de stream %@" = "Your %@ in streams";
 "aujourd'hui" = "today";
 "Automatique" = "Automatic";
 "Autorisation refusée : l'AWDL reste actif pendant le stream." = "Permission denied: AWDL stays on while streaming.";

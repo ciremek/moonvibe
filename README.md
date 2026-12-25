@@ -53,6 +53,7 @@ Everything Moonlight does is still there (HEVC and AV1, HDR, 7.1 audio, gamepads
 - **Auto resolution**: the stream uses the native resolution of the display it opens on.
 - **Connection test** in the PC settings: a live latency trace, then latency, variation and loss, and the Wi-Fi band or Ethernet link this Mac uses.
 - **Stream report**: after each stream, Home sums up latency, frame rate, lost frames, sound cuts and the way the stream went, with a tip when something held it back. The launch bar warns beforehand when the Mac is on 2.4 GHz Wi-Fi or a weak signal.
+- **Moonvibe Wrapped**: in December and January, your year of streams on one page, worked out on your Mac from the streams it recorded.
 
 ### 🛟 Reliability
 - If the PC falls asleep during a stream, it shows as **offline** as soon as you quit, and Moonvibe offers to wake it.
