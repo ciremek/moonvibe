@@ -76,11 +76,12 @@ enum MVPosters {
         return name
     }
 
-    /// Deletes the posters no app uses anymore: replaced, removed, or of a deleted PC.
+    /// Moves to the Trash the posters no app uses anymore: replaced, removed, or of a deleted
+    /// PC. One that can't be moved there stays.
     static func prune(keeping names: Set<String>) {
         guard let files = try? FileManager.default.contentsOfDirectory(atPath: directory.path) else { return }
         for file in files where !names.contains(file) {
-            try? FileManager.default.removeItem(at: directory.appendingPathComponent(file))
+            try? FileManager.default.trashItem(at: directory.appendingPathComponent(file), resultingItemURL: nil)
         }
     }
 }

@@ -15,6 +15,7 @@ Moonvibe versions, newest first. Each one builds on [Moonlight PC](https://githu
 ### Fixed
 - "Quitting the running app…" no longer stays in the launch bar once the app has quit.
 - When a launch fails before the stream starts, the Mac apps opened for it quit too.
+- Posters you picked can no longer be erased at launch when Moonvibe can't read its settings, and unused ones go to the Trash.
 
 ## 0.7.0 · Your shelf · November 12, 2026
 

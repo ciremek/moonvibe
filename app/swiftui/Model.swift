@@ -551,7 +551,10 @@ final class MVModel: ObservableObject {
            let decoded = try? JSONDecoder().decode([String: MVAppSettings].self, from: data) {
             appSettings = decoded
         }
-        MVPosters.prune(keeping: Set(appSettings.values.compactMap(\.poster)))
+        // No settings may mean they couldn't be read: every poster would then look unused
+        if !appSettings.isEmpty {
+            MVPosters.prune(keeping: Set(appSettings.values.compactMap(\.poster)))
+        }
         if let order = UserDefaults.standard.dictionary(forKey: Self.appOrderKey) as? [String: [Int]] {
             appOrder = order
         }
