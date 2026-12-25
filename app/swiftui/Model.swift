@@ -1139,11 +1139,16 @@ final class MVModel: ObservableObject {
         let route = address.map { address in
             computer.flatMap { addressLabel(address.text, of: $0) } ?? address.kindLabel
         }
-        let summary = MVStreamSummary(report: report, link: linkAtLaunch ?? link,
+        var summary = MVStreamSummary(report: report, link: linkAtLaunch ?? link,
                                       route: route, localRoute: address?.kind == "local")
+        let history = MVStreamHistory.load()
+        // Expected with H.264 picked in the settings, or decoding in software, which it suits best
+        if report.codec == "H.264", prefs.videoCodec != 1, prefs.videoDecoder != 2 {
+            summary.expectedCodec = MVStreamHistory.usualCodec(of: report.computerId, in: history)
+        }
         lastReport = summary
-        MVStreamHistory.append(MVStreamRecord(summary: summary, computerName: computer?.name ?? "",
-                                              routeKind: address?.kind))
+        let record = MVStreamRecord(summary: summary, computerName: computer?.name ?? "", routeKind: address?.kind)
+        MVStreamHistory.append(record)
     }
 
     /// Asks every instance of an app to quit. A standard quit event also reaches an

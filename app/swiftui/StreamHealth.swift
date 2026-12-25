@@ -170,6 +170,8 @@ struct MVStreamSummary: Equatable {
     let route: String?
     /// Through the PC's local network, the shortest way.
     let localRoute: Bool
+    /// The codec this PC usually streams in, when this stream fell back to H.264.
+    var expectedCodec: String?
 
     enum Verdict: String { case great, fair, rough }
 
@@ -200,6 +202,9 @@ struct MVStreamSummary: Equatable {
         case .slowBand: return "Tu étais en Wi-Fi 2,4 GHz, plus lent et plus encombré : reconnecte-toi en 5 ou 6 GHz, ou branche un câble."
         case .weakSignal: return "Le signal Wi-Fi était faible : rapproche-toi de la box, ou branche un câble."
         case nil: break
+        }
+        if let expectedCodec {
+            return "Ce stream est passé en H.264, alors que ce PC envoie d'habitude du \(expectedCodec). Relance-le : si ça revient, redémarre Sunshine ou Apollo sur le PC."
         }
         if report.audioCuts > 0 && !link.wired {
             return "Le son a coupé : le Wi-Fi a perdu des paquets en rafale. Le câble ou le Wi-Fi 6 GHz règlent ça le plus souvent."

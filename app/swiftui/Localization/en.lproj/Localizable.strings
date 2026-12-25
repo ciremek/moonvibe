@@ -67,6 +67,7 @@
 "Aucun ordinateur" = "No Computers";
 "Aucune pour l'instant" = "None yet";
 "Audio" = "Audio";
+"Ce stream est passé en H.264, alors que ce PC envoie d'habitude du %@. Relance-le : si ça revient, redémarre Sunshine ou Apollo sur le PC." = "This stream used H.264, while this PC usually sends %@. Start it again: if that keeps happening, restart Sunshine or Apollo on the PC.";
 "aujourd'hui" = "today";
 "Automatique" = "Automatic";
 "Autorisation refusée : l'AWDL reste actif pendant le stream." = "Permission denied: AWDL stays on while streaming.";

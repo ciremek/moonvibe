@@ -94,6 +94,15 @@ enum MVStreamHistory {
         }
     }
 
+    /// The codec a PC usually streams in, if it's a better one than H.264: "HEVC" or "AV1",
+    /// from most of its last streams.
+    static func usualCodec(of computerId: String, in records: [MVStreamRecord]) -> String? {
+        let recent = records.filter { $0.computerId == computerId }.suffix(5)
+        // "HEVC 10-bit" is HEVC
+        let better = recent.compactMap { $0.codec.split(separator: " ").first.map(String.init) }.filter { $0 != "H.264" }
+        return better.count * 2 > recent.count ? better.last : nil
+    }
+
     /// Every stream recorded, oldest first.
     static func load() -> [MVStreamRecord] {
         guard let text = try? String(contentsOf: file, encoding: .utf8) else { return [] }

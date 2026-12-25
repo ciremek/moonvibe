@@ -11,6 +11,7 @@ Moonvibe versions, newest first. Each one builds on [Moonlight PC](https://githu
 ### Improved
 - **AWDL stays on when you need it**: a Vision Pro showing your Mac's display, Sidecar and AirPlay no longer get cut off by a stream.
 - **A fairer stream report**: when the PC sends far fewer frames than asked for, the report says so instead of calling the stream flawless.
+- **The stream report spots a fallback to H.264**: when a PC that usually sends HEVC or AV1 drops to H.264, the report says so and what to try.
 
 ### Fixed
 - "Quitting the running app…" no longer stays in the launch bar once the app has quit.
