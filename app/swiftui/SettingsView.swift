@@ -62,6 +62,7 @@ enum MVSettingsSection: String, CaseIterable, Identifiable {
             return [String(localized: "Codec vidéo"), String(localized: "YUV 4:4:4"), String(localized: "Décodeur vidéo"), String(localized: "Moteur de rendu"), String(localized: "Débloquer le débit"),
                     String(localized: "Optimiser les réglages des jeux"), String(localized: "Garder l'écran allumé"), String(localized: "Afficher les stats au démarrage"), String(localized: "Avertissements de connexion"),
                     String(localized: "Avertissements de configuration"), String(localized: "Statut Discord"),
+                    String(localized: "Mettre Backblaze en pause pendant le stream"),
                     String(localized: "Tuiles des jeux"), String(localized: "Rechercher les mises à jour")]
         }
     }
@@ -577,6 +578,13 @@ struct MVAdvancedSettings: View {
                 MVSettingToggle(title: "Statut Discord",
                                 help: "Affiche le jeu en cours sur ton profil Discord.",
                                 isOn: model.binding(\.richPresence))
+                if model.prefs.backblazeAvailable {
+                    Toggle(isOn: model.binding(\.pauseBackblaze)) {
+                        Text("Mettre Backblaze en pause pendant le stream")
+                        Text("Libère ta connexion pendant que tu joues. La sauvegarde reprend à la fin de la session.")
+                    }
+                    .toggleStyle(.switch)
+                }
                 // macOS turns Game Mode on by itself, and only its own switch turns it off
                 LabeledContent {
                     Link("En savoir plus", destination: URL(string: "https://support.apple.com/105118")!)

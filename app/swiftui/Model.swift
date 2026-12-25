@@ -101,6 +101,9 @@ struct MVPrefs: Codable, Equatable {
     var mdns = true
     var detectNetworkBlocking = true
     var disableAwdl = false
+    var pauseBackblaze = false
+    /// Sent by the host, never changed here: Backblaze is installed.
+    var backblazeAvailable = false
     var quitAppAfter = false
     var gameOptimizations = true
     // Misc

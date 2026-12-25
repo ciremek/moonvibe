@@ -8,6 +8,7 @@
 #include "backend/nvhttp.h"
 #include "settings/streamingpreferences.h"
 #include "streaming/awdl.h"
+#include "streaming/backuppauser.h"
 #include "streaming/session.h"
 
 #include <QCoreApplication>
@@ -55,6 +56,9 @@ SwiftUIShell::SwiftUIShell(ComputerManager* computerManager, QObject* parent)
 {
     Q_ASSERT(s_Instance == nullptr);
     s_Instance = this;
+
+    // A stream that crashed may have left the backup paused
+    BackupPauser::recoverAfterCrash();
 
     m_BoxArtPushTimer.setSingleShot(true);
     m_BoxArtPushTimer.setInterval(300);
@@ -234,6 +238,9 @@ void SwiftUIShell::pushPrefs()
         { "mdns", m_Prefs->enableMdns },
         { "detectNetworkBlocking", m_Prefs->detectNetworkBlocking },
         { "disableAwdl", m_Prefs->disableAwdl },
+        { "pauseBackblaze", m_Prefs->pauseBackblaze },
+        // Read-only: the setting only shows when Backblaze is installed
+        { "backblazeAvailable", BackupPauser::isAvailable() },
         { "quitAppAfter", m_Prefs->quitAppAfter },
         { "gameOptimizations", m_Prefs->gameOptimizations },
         { "keepAwake", m_Prefs->keepAwake },
@@ -284,6 +291,7 @@ void SwiftUIShell::applyPrefs(const QJsonObject& prefs)
     readBool("quitAppAfter", m_Prefs->quitAppAfter);
     readBool("gameOptimizations", m_Prefs->gameOptimizations);
     readBool("keepAwake", m_Prefs->keepAwake);
+    readBool("pauseBackblaze", m_Prefs->pauseBackblaze);
     readBool("showStats", m_Prefs->showPerformanceOverlay);
     readBool("connectionWarnings", m_Prefs->connectionWarnings);
     readBool("configurationWarnings", m_Prefs->configurationWarnings);

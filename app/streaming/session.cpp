@@ -2,6 +2,7 @@
 #include "settings/streamingpreferences.h"
 #include "streaming/streamutils.h"
 #include "streaming/awdl.h"
+#include "streaming/backuppauser.h"
 #include "backend/richpresencemanager.h"
 
 #include <Limelight.h>
@@ -2157,6 +2158,9 @@ void Session::exec()
 
     // Keep AWDL down for the rest of the stream if requested (restored when exec() returns)
     AwdlBlocker awdlBlocker(m_Preferences->disableAwdl);
+
+    // Same for the cloud backup's uploads, in the background so the stream starts right away
+    BackupPauser backupPauser(m_Preferences->pauseBackblaze);
 
     // Hide Qt's fake mouse cursor on EGLFS systems
     if (QGuiApplication::platformName() == "eglfs") {

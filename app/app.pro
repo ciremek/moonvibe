@@ -199,6 +199,7 @@ SOURCES += \
     streaming/bandwidth.cpp \
     streaming/streamutils.cpp \
     streaming/awdl.cpp \
+    streaming/backuppauser.cpp \
     backend/autoupdatechecker.cpp \
     path.cpp \
     settings/mappingmanager.cpp \
@@ -238,6 +239,7 @@ HEADERS += \
     streaming/bandwidth.h \
     streaming/streamutils.h \
     streaming/awdl.h \
+    streaming/backuppauser.h \
     backend/autoupdatechecker.h \
     path.h \
     settings/mappingmanager.h \

@@ -209,6 +209,7 @@
 "Les quitter à la fin du stream" = "Quit them when the stream ends";
 "Liaison" = "Link";
 "Liaison de ce Mac" = "This Mac's link";
+"Libère ta connexion pendant que tu joues. La sauvegarde reprend à la fin de la session." = "Frees up your connection while you play. The backup resumes when the session ends.";
 "Lisse l'affichage quand les images arrivent irrégulièrement." = "Smooths the picture when frames arrive unevenly.";
 "Logiciel" = "Software";
 "Maintiens Start pour piloter la souris du PC avec la manette." = "Hold Start to move the PC's mouse with the gamepad.";
@@ -223,6 +224,7 @@
 "Mesure en cours…" = "Measuring…";
 "Mesure la liaison avec %@ pendant une dizaine de secondes." = "Measures the link with %@ for about ten seconds.";
 "Metal" = "Metal";
+"Mettre Backblaze en pause pendant le stream" = "Pause Backblaze while streaming";
 "Mode" = "Mode";
 "Mode d'affichage" = "Display mode";
 "Mode Jeu de macOS" = "macOS Game Mode";

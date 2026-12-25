@@ -207,6 +207,7 @@ public:
     bool swapFaceButtons;
     bool keepAwake;
     bool disableAwdl;
+    bool pauseBackblaze;
     int packetSize;
     AudioConfig audioConfig;
     VideoCodecConfig videoCodecConfig;
