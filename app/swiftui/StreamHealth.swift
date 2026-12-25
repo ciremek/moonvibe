@@ -177,11 +177,18 @@ struct MVStreamSummary: Equatable {
         Double(report.audioCuts) / max(report.durationSecs / 60, 1)
     }
 
+    /// The PC sent far fewer frames than asked for. The network isn't to blame: a slow or
+    /// capped game, or a desktop where little moves.
+    private var lowFrameRate: Bool {
+        report.receivedFps < 0.6 * Double(report.targetFps)
+    }
+
     var verdict: Verdict {
         if report.networkDropPercent >= 2 || report.rttMs >= 50 || audioCutsPerMinute >= 0.5 {
             return .rough
         }
-        if report.networkDropPercent < 0.5 && report.rttMs < 15 && report.audioCuts == 0 && link.warning == nil {
+        if report.networkDropPercent < 0.5 && report.rttMs < 15 && report.audioCuts == 0 && link.warning == nil
+            && !lowFrameRate {
             return .great
         }
         return .fair
@@ -205,6 +212,9 @@ struct MVStreamSummary: Equatable {
         }
         if report.rttMs >= 50 {
             return "La latence était élevée : c'est normal à distance, sinon vérifie ton réseau."
+        }
+        if lowFrameRate {
+            return "Le PC envoyait peu d'images : normal sur le bureau ou avec un jeu bridé, sinon baisse les graphismes du jeu."
         }
         return nil
     }

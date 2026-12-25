@@ -196,6 +196,7 @@
 "Le PC doit être en ligne et appairé" = "The PC must be online and paired";
 "Le PC doit être en ligne pour tester la connexion." = "The PC must be online to test the connection.";
 "Le PC ne répond pas" = "The PC isn't answering";
+"Le PC envoyait peu d'images : normal sur le bureau ou avec un jeu bridé, sinon baisse les graphismes du jeu." = "The PC was sending few frames: normal on the desktop or with a capped game, otherwise lower the game's graphics settings.";
 "Le PC répond sur cette adresse en ce moment" = "The PC answers on this address right now";
 "Le port va de 1 à 65535." = "The port goes from 1 to 65535.";
 "Le programme à lancer sur le PC. Si tu ne connais pas son chemin, Moonvibe t'aide à le trouver depuis le PC." = "The program to start on the PC. If you don't know its path, Moonvibe helps you find it from the PC.";
