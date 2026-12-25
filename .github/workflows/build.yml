@@ -1,45 +1,49 @@
 ---
+# Moonvibe only ships for Apple Silicon Macs. The other build-*.yml workflows are
+# Moonlight's, kept as they are to ease merges: nothing calls them here.
 name: Build
 permissions:
   contents: read
 
 on:
   push:
-  pull_request:
     branches:
-      - master
+      - moonvibe
+  pull_request:
 
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  setup:
-    runs-on: ubuntu-latest
-    outputs:
-      ci_version: ${{ steps.set-ci-version.outputs.ci_version }}
+  build-macos:
+    runs-on: macos-26
+    timeout-minutes: 60
+
     steps:
-      - name: Set CI version
-        id: set-ci-version
-        shell: bash
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+        with:
+          submodules: 'recursive'
+          fetch-depth: 1
+
+      # Qt, the prebuilt libraries and Sparkle, all pinned by the scripts that download them
+      - name: Restore dependencies
+        id: libs
+        uses: actions/cache@v4
+        with:
+          path: libs
+          key: libs-${{ runner.os }}-${{ hashFiles('scripts/setup-qt.sh', 'setup-deps.py', 'scripts/setup-sparkle.sh') }}
+
+      - name: Download dependencies
+        if: steps.libs.outputs.cache-hit != 'true'
         run: |
-          CI_VERSION=`echo ${GITHUB_SHA} | cut -c1-6`
-          echo "ci_version=${CI_VERSION}" >> "${GITHUB_OUTPUT}"
+          ./scripts/setup-qt.sh
+          python3 setup-deps.py
+          ./scripts/setup-sparkle.sh
 
-  build-appimage:
-    needs: setup
-    uses: ./.github/workflows/build-appimage.yml
-    with:
-      ci_version: ${{ needs.setup.outputs.ci_version }}
+      - name: Check translations
+        run: ./scripts/check-localization.sh
 
-  build-steamlink:
-    needs: setup
-    uses: ./.github/workflows/build-steamlink.yml
-    with:
-      ci_version: ${{ needs.setup.outputs.ci_version }}
-
-  build-windows-macos:
-    needs: setup
-    uses: ./.github/workflows/build-win-mac.yml
-    with:
-      ci_version: ${{ needs.setup.outputs.ci_version }}
+      - name: Build
+        run: ./build-mac.sh
