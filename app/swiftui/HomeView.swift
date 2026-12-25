@@ -135,6 +135,11 @@ struct MVSidebar: View {
                         .tag(computer.id)
                         .contextMenu {
                             Button("Réglages \(mvOf(computer.name))…") { model.computerSettingsId = computer.id }
+                            if !computer.paired {
+                                Button("Masquer \(computer.name)") {
+                                    withAnimation(.mvState) { model.hide(computer) }
+                                }
+                            }
                         }
                 }
                 Button {
@@ -549,6 +554,13 @@ struct MVComputerBanner: View {
                 icon("lock")
                 message("\(computer.name) n'est pas appairé")
                 Spacer(minLength: 8)
+                // Someone else's PC on this network: out of the way
+                Button("Masquer") {
+                    withAnimation(.mvState) { model.hide(computer) }
+                }
+                .controlSize(.large)
+                .fixedSize()
+                .help("Le retirer de la liste. Tu pourras l'afficher à nouveau dans Réglages, Ordinateurs et réseau.")
                 Button("Appairer") { model.openPairing(for: computer) }
                     .controlSize(.large)
                     .fixedSize()

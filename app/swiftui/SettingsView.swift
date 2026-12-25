@@ -57,7 +57,7 @@ enum MVSettingsSection: String, CaseIterable, Identifiable {
             return [String(localized: "Plusieurs manettes"), String(localized: "Manettes en arrière-plan"), String(localized: "Souris à la manette"), String(localized: "Inverser A/B et X/Y")]
         case .network:
             return [String(localized: "Trouver les PC automatiquement"), String(localized: "Détecter les blocages réseau"), String(localized: "Couper l'AWDL"),
-                    String(localized: "Quitter l'app à la fin du stream")]
+                    String(localized: "Quitter l'app à la fin du stream"), String(localized: "PC masqués")]
         case .advanced:
             return [String(localized: "Codec vidéo"), String(localized: "YUV 4:4:4"), String(localized: "Décodeur vidéo"), String(localized: "Moteur de rendu"), String(localized: "Débloquer le débit"),
                     String(localized: "Optimiser les réglages des jeux"), String(localized: "Garder l'écran allumé"), String(localized: "Afficher les stats au démarrage"), String(localized: "Avertissements de connexion"),
@@ -485,6 +485,23 @@ struct MVNetworkSettings: View {
             Section("Ordinateurs") {
                 MVSettingToggle(title: "Trouver les PC automatiquement", isOn: model.binding(\.mdns))
                 MVSettingToggle(title: "Quitter l'app à la fin du stream", isOn: model.binding(\.quitAppAfter))
+            }
+            if !model.hiddenComputers.isEmpty {
+                Section {
+                    ForEach(model.hiddenComputers) { computer in
+                        LabeledContent {
+                            Button("Afficher") {
+                                withAnimation(.mvState) { model.unhide(computer) }
+                            }
+                        } label: {
+                            Label(computer.name, systemImage: "eye.slash")
+                        }
+                    }
+                } header: {
+                    Text("PC masqués")
+                } footer: {
+                    Text("Trouvés sur ton réseau, mais retirés de la liste.")
+                }
             }
             Section("Réseau") {
                 MVSettingToggle(title: "Couper l'AWDL",

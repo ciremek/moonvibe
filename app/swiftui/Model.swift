@@ -439,6 +439,8 @@ final class MVModel: ObservableObject {
     private var hostComputers: [MVComputer] = []
     /// App ids in the order the user dragged them into, by computer id.
     private var appOrder: [String: [Int]] = [:]
+    /// PCs found on the network that the user hid, like a friend's, by computer id.
+    @Published private(set) var hiddenComputerIds: Set<String> = []
     @Published var selectedComputerId: String?
     @Published var selectedAppId: Int?
     @Published private(set) var prefs = MVPrefs()
@@ -527,6 +529,7 @@ final class MVModel: ObservableObject {
     private static let addressLabelsKey = "MoonvibeAddressLabels"
     private static let appSettingsKey = "MoonvibeAppSettings"
     private static let appOrderKey = "MoonvibeAppOrder"
+    private static let hiddenComputersKey = "MoonvibeHiddenComputers"
 
     init() {
         if let data = UserDefaults.standard.data(forKey: Self.recentsKey),
@@ -549,6 +552,7 @@ final class MVModel: ObservableObject {
         if let order = UserDefaults.standard.dictionary(forKey: Self.appOrderKey) as? [String: [Int]] {
             appOrder = order
         }
+        hiddenComputerIds = Set(UserDefaults.standard.stringArray(forKey: Self.hiddenComputersKey) ?? [])
         linkMonitor = MVLinkMonitor { [weak self] link in
             if self?.link != link {
                 self?.link = link
@@ -560,10 +564,19 @@ final class MVModel: ObservableObject {
 
     var selectedComputer: MVComputer? { computers.first { $0.id == selectedComputerId } }
 
+    /// The PCs the sidebar lists: all but the hidden ones.
+    var shownComputers: [MVComputer] { computers.filter { !hiddenComputerIds.contains($0.id) } }
+    var hiddenComputers: [MVComputer] { computers.filter { hiddenComputerIds.contains($0.id) } }
+
+    /// The PC to show when none is picked: a paired one that answers, else the first.
+    private var defaultComputerId: String? {
+        shownComputers.first(where: { $0.online && $0.paired })?.id ?? shownComputers.first?.id
+    }
+
     var filteredComputers: [MVComputer] {
         let query = search.trimmingCharacters(in: .whitespaces)
-        guard !query.isEmpty else { return computers }
-        return computers.filter { computer in
+        guard !query.isEmpty else { return shownComputers }
+        return shownComputers.filter { computer in
             computer.name.localizedCaseInsensitiveContains(query) ||
             computer.apps.contains { $0.name.localizedCaseInsensitiveContains(query) }
         }
@@ -687,8 +700,8 @@ final class MVModel: ObservableObject {
             openedPairingForEmptyList = true
             openPairing()
         }
-        if selectedComputerId == nil || !computers.contains(where: { $0.id == selectedComputerId }) {
-            selectedComputerId = computers.first(where: { $0.online && $0.paired })?.id ?? computers.first?.id
+        if selectedComputerId == nil || !shownComputers.contains(where: { $0.id == selectedComputerId }) {
+            selectedComputerId = defaultComputerId
         }
     }
 
@@ -854,7 +867,10 @@ final class MVModel: ObservableObject {
     func update(pairing: MVPairingUpdate) {
         switch pairing.stage {
         case "waiting": pairingStep = .waiting(computerId: pairing.uuid, pin: pairing.pin ?? "")
-        case "paired": pairingStep = .paired(computerId: pairing.uuid)
+        case "paired":
+            // Paired after all: it's one of the user's PCs
+            setHidden(false, computerId: pairing.uuid)
+            pairingStep = .paired(computerId: pairing.uuid)
         default: pairingStep = .failed(computerId: pairing.uuid, error: pairing.error ?? String(localized: "L'appairage a échoué."))
         }
     }
@@ -874,6 +890,30 @@ final class MVModel: ObservableObject {
                 ? String(localized: "PC injoignable : ton réseau semble bloquer la connexion.")
                 : String(localized: "PC introuvable à cette adresse. Vérifie qu'il est allumé et que Sunshine tourne.")
         }
+    }
+
+    // MARK: Hidden PCs
+
+    /// Takes a PC found on the network off the sidebar and the pairing list.
+    func hide(_ computer: MVComputer) {
+        setHidden(true, computerId: computer.id)
+        if selectedComputerId == computer.id {
+            selectedComputerId = defaultComputerId
+        }
+    }
+
+    func unhide(_ computer: MVComputer) {
+        setHidden(false, computerId: computer.id)
+    }
+
+    private func setHidden(_ hidden: Bool, computerId: String) {
+        guard hiddenComputerIds.contains(computerId) != hidden else { return }
+        if hidden {
+            hiddenComputerIds.insert(computerId)
+        } else {
+            hiddenComputerIds.remove(computerId)
+        }
+        UserDefaults.standard.set(Array(hiddenComputerIds).sorted(), forKey: Self.hiddenComputersKey)
     }
 
     func finishPairing() {
@@ -897,6 +937,7 @@ final class MVModel: ObservableObject {
         appSettings = appSettings.filter { !$0.key.hasPrefix("\(computer.id):") }
         saveAppSettings()
         setAppOrder(nil, of: computer.id)
+        setHidden(false, computerId: computer.id)
         sendAction?(["action": "deleteHost", "uuid": computer.uuid])
     }
 

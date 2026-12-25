@@ -73,7 +73,7 @@ struct MVPairingSearch: View {
     @State private var address = ""
 
     private var candidates: [MVComputer] {
-        model.computers.filter { $0.online && !$0.paired }
+        model.shownComputers.filter { $0.online && !$0.paired }
     }
 
     var body: some View {
