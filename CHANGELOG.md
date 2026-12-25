@@ -2,6 +2,20 @@
 
 Moonvibe versions, newest first. Each one builds on [Moonlight PC](https://github.com/moonlight-stream/moonlight-qt): version 6.2 up to Moonvibe 0.5.4, then Moonlight's code of November 5, 2026.
 
+## 0.8.0 · Good neighbors · December 25, 2026
+
+### New
+- **Hide someone else's PC**: a PC you haven't paired can leave the list, from its banner or a right-click. Settings, Computers & Network, brings it back.
+- **Pause Backblaze while streaming**, in Settings, Advanced, when Backblaze is installed: its uploads leave your connection to the stream, and the backup starts again when the session ends. Off by default.
+
+### Improved
+- **AWDL stays on when you need it**: a Vision Pro showing your Mac's display, Sidecar and AirPlay no longer get cut off by a stream.
+- **A fairer stream report**: when the PC sends far fewer frames than asked for, the report says so instead of calling the stream flawless.
+
+### Fixed
+- "Quitting the running app…" no longer stays in the launch bar once the app has quit.
+- When a launch fails before the stream starts, the Mac apps opened for it quit too.
+
 ## 0.7.0 · Your shelf · November 12, 2026
 
 ### New

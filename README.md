@@ -37,7 +37,7 @@ Everything Moonlight does is still there (HEVC and AV1, HDR, 7.1 audio, gamepads
 - **Runs alongside the official Moonlight**: separate settings, paired PCs and icon.
 
 ### 🎛️ Settings per PC and per app
-- **Right-click a PC** to rename it, see the addresses Moonvibe detected, and add as many of your own as you like (Tailscale, WireGuard, a DDNS name…). A quick test checks that the right PC answers, and one pairing covers every address.
+- **Right-click a PC** to rename it, see the addresses Moonvibe detected, and add as many of your own as you like (Tailscale, WireGuard, a DDNS name…). A quick test checks that the right PC answers, and one pairing covers every address. A PC that isn't yours can be hidden.
 - **Right-click an app** to give its tile an icon, a color and a poster of your own, and to give it its own quality: a lighter bitrate for a competitive game, say.
 - **Open Mac apps with a stream**: Discord, a USB-over-IP server like VirtualHere… They open in the background when the stream starts and quit when it ends, if Moonvibe opened them.
 
@@ -48,7 +48,8 @@ Everything Moonlight does is still there (HEVC and AV1, HDR, 7.1 audio, gamepads
 
 ### 📡 Networking
 - **LAN at home, VPN on the go**, with nothing to switch: as soon as your Mac is on the PC's network, Moonvibe uses its local address, and your Tailscale or WireGuard address elsewhere.
-- **AWDL off while streaming** (optional): AirDrop, AirPlay and friends stop causing Wi-Fi latency spikes. It asks for admin approval once.
+- **AWDL off while streaming** (optional): AirDrop, AirPlay and friends stop causing Wi-Fi latency spikes. It asks for admin approval once, and leaves AWDL alone for a Vision Pro, Sidecar or AirPlay display.
+- **Backblaze paused while streaming** (optional): its uploads leave the connection to the stream, then the backup starts again.
 - **Auto resolution**: the stream uses the native resolution of the display it opens on.
 - **Connection test** in the PC settings: a live latency trace, then latency, variation and loss, and the Wi-Fi band or Ethernet link this Mac uses.
 - **Stream report**: after each stream, Home sums up latency, frame rate, lost frames, sound cuts and the way the stream went, with a tip when something held it back. The launch bar warns beforehand when the Mac is on 2.4 GHz Wi-Fi or a weak signal.
