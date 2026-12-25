@@ -605,9 +605,13 @@ void SwiftUIShell::setStatus(const QString& text, bool busy, bool error, bool ca
 
 void SwiftUIShell::launch(const QString& computerUuid, int appId, const QPoint& displayOrigin, const QJsonObject& overrides)
 {
+    // A launch that fails here ends like a stream does, with mv_ui_set_visible(true): the
+    // shell has already opened the Mac apps this one needs, and quits them then
+
     // The previous session is still cleaning up, for a few seconds at most
     if (m_Session != nullptr) {
         setStatus(QStringLiteral("Le stream précédent se termine, réessaie dans un instant."), false);
+        mv_ui_set_visible(true);
         return;
     }
 
@@ -628,6 +632,7 @@ void SwiftUIShell::launch(const QString& computerUuid, int appId, const QPoint& 
 
     if (computer == nullptr || !app.isInitialized()) {
         setStatus(QStringLiteral("Cette app n'est plus disponible."), false, true);
+        mv_ui_set_visible(true);
         return;
     }
 
@@ -763,6 +768,7 @@ void SwiftUIShell::launch(const QString& computerUuid, int appId, const QPoint& 
         else {
             setStatus(m_LaunchError, false, true, true, m_LaunchErrorArgs);
         }
+        mv_ui_set_visible(true);
         m_Session->deleteLater();
         m_Session = nullptr;
         return;

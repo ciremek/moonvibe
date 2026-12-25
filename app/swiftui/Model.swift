@@ -1106,7 +1106,15 @@ final class MVModel: ObservableObject {
             }
             let configuration = NSWorkspace.OpenConfiguration()
             configuration.activates = false
-            NSWorkspace.shared.openApplication(at: url, configuration: configuration)
+            let quitAfterStream = settings.quitOpenedApps
+            NSWorkspace.shared.openApplication(at: url, configuration: configuration) { [weak self] _, _ in
+                DispatchQueue.main.async {
+                    // The launch failed while the app was still opening, too early to quit it then
+                    if quitAfterStream, let self, self.appsToQuitAfterStream == nil {
+                        Self.quitApp(bundleIdentifier: bundleId)
+                    }
+                }
+            }
         }
     }
 
